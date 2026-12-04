@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-11-30T13:47:42.110Z",
+	"generatedAt": "2026-12-04T05:20:52.923Z",
 	"tournaments": [
 		{
 			"id": "2026-11-30:韓国ジュニアインターナショナルチャレンジ2026",
@@ -52,6 +52,14 @@
 			"grade": "インターナショナルシリーズ",
 			"bwfUrl": "https://bwfbadminton.com/tournament/5798/yonex-la-international-series-2026/results/",
 			"bajUrl": "https://www.badminton.or.jp/storage/conventions/pdf/1414/contestant_20261030130214.pdf"
+		},
+		{
+			"id": "2026-12-09:BWFワールドツアーファイナルズ2026",
+			"name": "BWFワールドツアーファイナルズ2026",
+			"startDate": "2026-12-09",
+			"endDate": "2026-12-13",
+			"bwfUrl": "https://bwfworldtourfinals.bwfbadminton.com/results/5602/hsbc-bwf-world-tour-finals-2026/",
+			"bajUrl": "https://www.badminton.or.jp/storage/conventions/pdf/1278/send_out_20261201170213.pdf"
 		}
 	]
 }

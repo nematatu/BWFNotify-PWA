@@ -47,7 +47,7 @@ describe("Worker integration", () => {
 		for (const tournament of tournaments) {
 			if (tournament.bwfUrl) {
 				expect(tournament.bwfUrl).toMatch(
-					/^https:\/\/(?:bwfworldtour\.)?bwfbadminton\.com\/tournament\/\d+\//,
+					/^https:\/\/(?:(?:bwfworldtour\.)?bwfbadminton\.com\/tournament|bwfworldtourfinals\.bwfbadminton\.com\/results)\/\d+\//,
 				);
 			}
 			if (tournament.bajUrl) {
@@ -65,6 +65,30 @@ describe("Worker integration", () => {
 			bwfUrl:
 				"https://bwfworldtour.bwfbadminton.com/tournament/5213/daihatsu-japan-open-2026/results/",
 		});
+	});
+
+	test("keeps one Finals entry when BAJ adds the sponsor to its name", async () => {
+		const bwfUrl =
+			"https://bwfworldtourfinals.bwfbadminton.com/results/5602/hsbc-bwf-world-tour-finals-2026/";
+		const tournaments = await parseTournamentPage(
+			new Response(`
+				<ul><li class="v-tournament__item">
+					<div class="v-tournament__date">2026.12.9 - 2026.12.13</div>
+					<h3 class="v-tournament__ttl">HSBC BWFワールドツアーファイナルズ2026</h3>
+					<a class="v-tournament__links-link" href="${bwfUrl}">大会サイト</a>
+				</li></ul>
+			`),
+		);
+		expect(tournaments).toHaveLength(1);
+		expect(tournaments[0]).toMatchObject({
+			id: "2026-12-09:BWFワールドツアーファイナルズ2026",
+			bwfUrl,
+		});
+		const finals = staticTournamentCalendar().filter((tournament) =>
+			tournament.name.includes("BWFワールドツアーファイナルズ2026"),
+		);
+		expect(finals).toHaveLength(1);
+		expect(finals[0]).toMatchObject({ grade: "World Tour Finals" });
 	});
 
 	test("parses a BAJ tournament card", async () => {
