@@ -85,7 +85,10 @@ export async function parseTournamentPage(
 	const { document } = parseHTML(await response.text());
 	return [...document.querySelectorAll("li.v-tournament__item")].flatMap(
 		(item) => {
-			const name = item.querySelector(".v-tournament__ttl")?.textContent.trim();
+			const name = item
+				.querySelector(".v-tournament__ttl")
+				?.textContent.trim()
+				.replace(/^HSBC (?=BWFワールドツアーファイナルズ\d{4}$)/, "");
 			const date = item
 				.querySelector(".v-tournament__date")
 				?.textContent.trim();
